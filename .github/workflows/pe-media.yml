@@ -42,8 +42,8 @@ jobs:
       - name: build mfplat
         working-directory: ${{ runner.temp }}/winecx
         run: |
-          make -j"$(nproc)" dlls/mfplat/mfplat.dll 2>&1 | tee /tmp/make.log
-          find . -name 'mfplat.dll' -type f -o -name 'mfplat.dll' -type l | head -20
+          set -o pipefail; make -j"$(nproc)" 2>&1 | tee /tmp/make.log
+          find . -name 'mfplat.dll' | head -20
 
       - name: collect
         run: |
