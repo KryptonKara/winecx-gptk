@@ -102,7 +102,7 @@ jobs:
       kosmickrisp: ${{ env.KOSMICKRISP_ENABLED }}
       runtime_version: ${{ steps.install.outputs.runtime_version }}
       shippable: ${{ steps.make.outputs.shippable }}
-    runs-on: ${{ inputs.runner == 'hosted' && fromJSON('["macos-15"]') || fromJSON('["self-hosted","macOS","ARM64"]') }}
+    runs-on: ${{ inputs.runner == 'hosted' && fromJSON('["macos-15-intel"]') || fromJSON('["self-hosted","macOS","ARM64"]') }}
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v7
