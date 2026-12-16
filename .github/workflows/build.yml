@@ -58,7 +58,7 @@ env:
   # onto wine 11.19 with every patch committed in-tree, so patches/ is empty
   # on this branch and the apply loop is a no-op.
   WINECX_REPO: https://github.com/KryptonKara/winecx.git
-  WINECX_COMMIT: b7ddae7b9f387bc69f9ff21c55f6f3a6158347c0
+  WINECX_COMMIT: a2d0f8327228c6df4187c2d64c1db0720687f7f4
   NIXPKGS_REV: ac62194c3917d5f474c1a844b6fd6da2db95077d
   MOLTENVK_VERSION: "1.4.2"
   FAUDIO_VERSION: "26.10"
