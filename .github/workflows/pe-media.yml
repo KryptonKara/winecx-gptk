@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 120
     env:
       WINECX_REPO: https://github.com/KryptonKara/winecx.git
-      WINECX_COMMIT: f5fc190c785c6c3b05540fa7bec3b7cf2db38a67
+      WINECX_COMMIT: b7ddae7b9f387bc69f9ff21c55f6f3a6158347c0
     steps:
       - name: deps
         run: |
