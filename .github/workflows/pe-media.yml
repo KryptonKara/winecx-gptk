@@ -1,0 +1,63 @@
+name: build PE mfplat (x86_64)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      WINECX_REPO: https://github.com/KryptonKara/winecx.git
+      WINECX_COMMIT: f5fc190c785c6c3b05540fa7bec3b7cf2db38a67
+    steps:
+      - name: deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            build-essential bison flex pkg-config ca-certificates curl xz-utils \
+            mingw-w64
+          x86_64-w64-mingw32-gcc --version | head -1
+
+      - name: fetch winecx
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o winecx.tar.gz \
+            "https://github.com/KryptonKara/winecx/archive/${WINECX_COMMIT}.tar.gz"
+          tar xzf winecx.tar.gz
+          mv "winecx-${WINECX_COMMIT}" winecx
+          ls winecx | head
+
+      - name: configure PE-only
+        working-directory: ${{ runner.temp }}/winecx
+        run: |
+          ./configure \
+            --enable-archs=x86_64 \
+            --without-x --without-wayland --without-freetype \
+            --without-gnutls --without-gstreamer --without-ffmpeg \
+            --without-alsa --without-pulse --without-oss --without-sane \
+            --without-usb --without-v4l2 --without-pcap --without-capi \
+            --without-opencl --without-cups --disable-tests
+
+      - name: build mfplat
+        working-directory: ${{ runner.temp }}/winecx
+        run: |
+          make -j"$(nproc)" dlls/mfplat/mfplat.dll 2>&1 | tee /tmp/make.log
+          find . -name 'mfplat.dll' -type f -o -name 'mfplat.dll' -type l | head -20
+
+      - name: collect
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          cd "$RUNNER_TEMP/winecx"
+          find . -name 'mfplat.dll' \( -type f -o -type l \) | tee /tmp/found.txt
+          while IFS= read -r f; do
+            rel=$(echo "$f" | sed 's#^\./##' | tr '/' '_')
+            cp -L "$f" "$RUNNER_TEMP/out/$rel"
+          done < /tmp/found.txt
+          ls -la "$RUNNER_TEMP/out"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mfplat-x86_64
+          path: ${{ runner.temp }}/out/*
+          if-no-files-found: error
