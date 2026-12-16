@@ -57,8 +57,8 @@ env:
   # the wine1119 branch of our winecx import: crossover 26.3's diff merged
   # onto wine 11.19 with every patch committed in-tree, so patches/ is empty
   # on this branch and the apply loop is a no-op.
-  WINECX_REPO: https://github.com/dappermint/winecx.git
-  WINECX_COMMIT: 9f3f6447844add700bc0dde650e4f398fd5f69ab
+  WINECX_REPO: https://github.com/KryptonKara/winecx.git
+  WINECX_COMMIT: f5fc190c785c6c3b05540fa7bec3b7cf2db38a67
   NIXPKGS_REV: ac62194c3917d5f474c1a844b6fd6da2db95077d
   MOLTENVK_VERSION: "1.4.2"
   FAUDIO_VERSION: "26.10"
